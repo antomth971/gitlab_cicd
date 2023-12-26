@@ -1,0 +1,17 @@
+#images {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  #images > div {
+    flex-basis: 50%;
+    box-sizing: border-box; 
+    padding: 20px; 
+  }
+  
+  img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+  
