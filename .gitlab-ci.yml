@@ -18,10 +18,6 @@ build:
     - npm run build
     - docker build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG .
 
-test:
-  stages:
-  - test
-
 unit-test:
   image: node:latest
   stage: test
