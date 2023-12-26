@@ -11,17 +11,20 @@ variables:
   CONTAINER_REGISTRY: $CI_REGISTRY
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
+before_script:
+  - echo "Setting up environment..."
+
 build:
   stage: build
-  image: ubuntu:latest
   script:
-    - apt-get update -qy
-    - apt-get install -y nodejs npm
-    - apt-get install -y docker.io 
+    - apk update 
+    - apk add nodejs npm
+    - apk add docker-cli  
     - npm install
     - npm run build
-    - DOCKER_CLI_ACI=1 docker build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG --platform linux/amd64 .
-
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker buildx create --use
+    - docker buildx build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG --platform linux/amd64 .
 
 unit-test:
   image: node:latest
