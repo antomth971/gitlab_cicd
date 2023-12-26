@@ -1,3 +1,6 @@
+services:
+  - docker:dind
+
 stages:
   - build
   - test
@@ -12,12 +15,9 @@ build:
   stage: build
   image: ubuntu:latest
   script:
-    - echo "Setting up environment..."
     - apt-get update -qy
     - apt-get install -y nodejs npm
-    - echo "node js ok"
     - apt-get install -y docker.io 
-    - echo "docker ok"
     - npm install
     - npm run build
     - docker build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG .
