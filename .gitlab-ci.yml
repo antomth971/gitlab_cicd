@@ -20,8 +20,8 @@ build:
     - apt-get install -y docker.io 
     - npm install
     - npm run build
-    - docker buildx create --use
-    - docker buildx build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG --platform linux/amd64 .
+    - DOCKER_CLI_ACI=1 docker build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG --platform linux/amd64 .
+
 
 unit-test:
   image: node:latest
