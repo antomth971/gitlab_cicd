@@ -12,8 +12,9 @@ before_script:
   - echo "Setting up environment..."
   - apt-get update -qy
   - apt-get install -y nodejs npm
+  - echo "node js ok"
   - apt-get install -y docker.io 
-  - docker info 
+  - echo "docker ok"
 
 build:
   stage: build
