@@ -10,12 +10,13 @@ variables:
 
 before_script:
   - echo "Setting up environment..."
+  - apt-get update -qy
+  - apt-get install -y nodejs npm
+  - apt-get install -y docker.io 
 
 build:
   stage: build
   script:
-    - apt-get update -qy  # Mettre à jour les paquets disponibles
-    - apt-get install -y nodejs npm 
     - npm install
     - npm run build
     - docker build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG .
@@ -42,6 +43,6 @@ deploy:
     - echo "Deploying to staging..."
   environment:
     name: staging
-    url: http://your-staging-url
+    url: https://anthony-mathieu.gitlab.io/projet_cicd
   only:
     - master
