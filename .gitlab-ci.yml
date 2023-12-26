@@ -8,18 +8,16 @@ variables:
   CONTAINER_REGISTRY: $CI_REGISTRY
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
-before_script:
-  - echo "Setting up environment..."
-  - apt-get update -qy
-  - apt-get install -y nodejs npm
-  - echo "node js ok"
-  - apt-get install -y docker.io 
-  - echo "docker ok"
-
 build:
   stage: build
-  image: docker
+  image: ubuntu:latest
   script:
+    - echo "Setting up environment..."
+    - apt-get update -qy
+    - apt-get install -y nodejs npm
+    - echo "node js ok"
+    - apt-get install -y docker.io 
+    - echo "docker ok"
     - npm install
     - npm run build
     - docker build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG .
