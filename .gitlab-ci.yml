@@ -40,4 +40,4 @@ deploy:
     name: staging
     url: https://anthony-mathieu.gitlab.io/projet_cicd
   only:
-    - master
+    - main
