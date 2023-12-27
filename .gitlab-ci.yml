@@ -26,13 +26,11 @@ build:
     - docker buildx build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG --platform linux/amd64 .
 
 unit-test:
-  image: node:latest
   stage: test
-  before_script:
-    - npm install
+  image: node:latest
   script:
-    - npm run test:ci
-  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+    - npm install
+    - npm test
 
 deploy:
   stage: deploy
