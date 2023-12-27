@@ -36,6 +36,8 @@ deploy:
   stage: deploy
   script:
     - echo "Deploying to staging..."
+    - mkdir -p /var/www/html
+    - cp -r build/* /var/www/html
   environment:
     name: staging
     url: https://anthony-mathieu.gitlab.io/projet_cicd
