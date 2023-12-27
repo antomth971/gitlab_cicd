@@ -35,11 +35,11 @@ unit-test:
   coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
   artifacts:
     paths:
-      - coverage/
+      - "coverage/"
     when: always
     reports:
       junit:
-        - junit.xml
+        - "junit.xml"
 
 deploy:
   stage: deploy
