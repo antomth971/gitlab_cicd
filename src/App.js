@@ -1,22 +1,22 @@
+import logo from './logo.svg';
 import './App.css';
 
 function App() {
-  const pelicanImages = Array.from({ length: 5 }, (_, index) => `pelican${index + 1}.jpg`);
   return (
     <div className="App">
       <header className="App-header">
-        <div>
-          <h2>Pelican Gallery</h2>
-          <div className="gallery">
-            {pelicanImages.map((pelicanImage, index) => (
-              <img
-                key={index}
-                src={`/images/pelicans/${pelicanImage}`}
-                alt={`Pelican ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
+        <img src={logo} className="App-logo" alt="logo" />
+        <p>
+          Edit <code>src/App.js</code> and save to reload.
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
       </header>
     </div>
   );
