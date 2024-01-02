@@ -1,43 +1,52 @@
-stages:
-  - build
-  - test
-  - deploy
+include:
+  - template: Auto-DevOps.gitlab-ci.yml
 
 variables:
-  DOCKER_DRIVER: overlay2
-  CONTAINER_REGISTRY: $CI_REGISTRY
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
-
-before_script:
-  - echo "Setting up environment..."
 
 build:
   stage: build
-  image: docker:20.10
-  services:
-    - docker:dind
+  image: node:latest
   script:
-    - apk update
-    - apk add nodejs npm
     - npm install
     - npm run build
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker buildx create --use
-    - docker buildx build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG --platform linux/amd64 .
-
-unit-test:
+  artifacts:
+    paths:
+      - build
+      
+unit_test:
   stage: test
   image: node:latest
   script:
     - npm install
     - npm test
+    
+container_scanning:
+  script:
+    - gtcs scan --include-path public/
 
-deploy:
-  stage: deploy
+deploy_staging:
+  stage: staging
+  image: node:latest
   script:
     - echo "Deploying to staging..."
+  artifacts:
+    paths:
+      - public
   environment:
     name: staging
-    url: https://anthony-mathieu.gitlab.io/projet_cicd
   only:
-    - master
+    - staging
+
+deploy_production:
+  stage: production
+  image: node:latest
+  script:
+    - echo "Deploying to production..."
+  artifacts:
+    paths:
+      - public
+  environment:
+    name: production
+  only:
+    - main
