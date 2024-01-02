@@ -10,7 +10,10 @@ build:
   script:
     - npm install
     - npm run build
-
+  artifacts:
+    paths:
+      - build
+      
 unit_test:
   stage: test
   image: node:latest
