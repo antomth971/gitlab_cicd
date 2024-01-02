@@ -10,13 +10,20 @@ build:
   script:
     - npm install
     - npm run build
-
+  artifacts:
+    paths:
+      - build
+      
 unit_test:
   stage: test
   image: node:latest
   script:
     - npm install
     - npm test
+    
+container_scanning:
+  script:
+    - gtcs scan --include-path public/
 
 deploy_staging:
   stage: staging
