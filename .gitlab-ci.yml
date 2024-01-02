@@ -32,7 +32,9 @@ pages:
   stage: deploy
   image : node:latest
   script:
-    - ls -a
+    - mv public/* public/.gitlab-ci-tmp/
+    - rm -rf public
+    - mv public/.gitlab-ci-tmp public
   artifacts:
     paths:
       - public
