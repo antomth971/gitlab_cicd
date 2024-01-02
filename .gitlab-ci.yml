@@ -4,22 +4,23 @@ include:
 variables:
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
-image : node:latest
-
 build:
   stage: build
+  image : node:latest
   script:
     - npm install
     - npm run build
 
 unit_test:
   stage: test
+  image : node:latest
   script:
     - npm install
     - npm test
 
 deploy_staging:
   stage: staging
+  image : node:latest
   script:
     - echo "Deploying to staging..."
   environment:
@@ -29,6 +30,7 @@ deploy_staging:
     
 pages:
   stage: deploy
+  image : node:latest
   script:
     - ls -a
   artifacts:
