@@ -23,6 +23,9 @@ deploy_staging:
   image : node:latest
   script:
     - echo "Deploying to staging..."
+  artifacts:
+    paths:
+      - public
   environment:
     name: staging
   only:
@@ -33,7 +36,6 @@ pages:
   image : node:latest
   script:
     - echo "Deploying to production..."
-
   artifacts:
     paths:
       - public
