@@ -6,7 +6,7 @@ variables:
 
 before_script:
   - echo "Setting up environment..."
-
+  - npm install -g react-scripts
 build:
   stage: build
   image: node:latest
