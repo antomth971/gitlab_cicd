@@ -23,18 +23,23 @@ deploy_staging:
   image : node:latest
   script:
     - echo "Deploying to staging..."
-  environment:
-    name: staging
-  only:
-    - main
-    
-pages:
-  stage: deploy
-  image : node:latest
-  script:
-    - mv public/* public/.gitlab-ci-tmp/
-    - rm -rf public
-    - mv public/.gitlab-ci-tmp public
   artifacts:
     paths:
       - public
+  environment:
+    name: staging
+  only:
+    - staging
+    
+pages:
+  stage: production
+  image : node:latest
+  script:
+    - echo "Deploying to production..."
+  artifacts:
+    paths:
+      - public
+  environment:
+    name: production
+  only:
+    - main
