@@ -29,11 +29,10 @@ deploy_staging:
     - staging
     
 pages:
-  stage: deploy
+  stage: production
   image : node:latest
   script:
-    - ls -a
-    - mv build public
+    - echo "Deploying to production..."
 
   artifacts:
     paths:
