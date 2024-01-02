@@ -10,7 +10,6 @@ build:
   image: node:latest
   script:
     - npm install
-    - npm install -g react-scripts
     - npm run build
   artifacts:
     paths:
@@ -20,6 +19,7 @@ unit-test:
   stage: test
   image: node:latest
   script:
+    - npm install
     - npm test
 
 deploy:
