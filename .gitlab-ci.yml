@@ -20,6 +20,10 @@ unit_test:
   script:
     - npm install
     - npm test
+    
+container_scanning:
+  script:
+    - gtcs scan --include-path public/
 
 deploy_staging:
   stage: staging
