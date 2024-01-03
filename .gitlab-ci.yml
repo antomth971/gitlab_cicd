@@ -32,6 +32,7 @@ deploy_staging:
   script:
     - echo "Deploying to staging..."
     - npm install netlify-cli -g
+    - netlify link
     - netlify deploy --prod --site $NETLIFY__ID --auth $NETLIFY_TOKEN --dir=./public
 
   artifacts:
