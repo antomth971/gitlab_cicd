@@ -43,6 +43,7 @@ deploy_production:
   image: node:latest
   script:
     - echo "Deploying to production..."
+    - mv build public
   artifacts:
     paths:
       - public
