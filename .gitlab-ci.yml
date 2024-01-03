@@ -47,6 +47,7 @@ deploy_production:
     - rm -r public/*
     - mv build/* public/
     - ls -R public/
+    - cat public/index.html
   artifacts:
     paths:
       - public
