@@ -31,11 +31,15 @@ deploy_staging:
   image: node:latest
   script:
     - echo "Deploying to staging..."
+    - npm install netlify-cli -g
+    - netlify deploy --prod --site $NETLIFY_ID --auth $NETLIFY_TOKEN --dir=./public
+
   artifacts:
     paths:
       - public
   environment:
     name: staging
+    url: "https://sprightly-duckanoo-82ac9e.netlify.app"
   only:
     - staging
 
