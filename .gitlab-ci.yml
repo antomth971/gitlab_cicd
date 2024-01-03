@@ -44,7 +44,7 @@ deploy_production:
   script:
     - echo "Deploying to production..."
     - ls -R
-    - mv build/* public/
+    - mv -f build/* public/
     - ls -R public/
   artifacts:
     paths:
