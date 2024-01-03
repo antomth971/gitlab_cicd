@@ -44,7 +44,8 @@ deploy_production:
   script:
     - echo "Deploying to production..."
     - ls -R
-    - rsync -av --delete build/ public/
+    - rm -r public/*
+    - mv build/* public/
     - ls -R public/
   artifacts:
     paths:
