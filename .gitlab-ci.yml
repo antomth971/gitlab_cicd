@@ -38,7 +38,7 @@ deploy_staging:
   only:
     - staging
 
-deploy_production:
+pages:
   stage: production
   image: node:latest
   script:
