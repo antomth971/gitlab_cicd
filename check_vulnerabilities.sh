@@ -1,7 +1,7 @@
 cat $ZAP_REPORT_FILENAME
 
 if [ -e $ZAP_REPORT_FILENAME ]; then
-    HIGH_RISK_COUNT=$(awk -F '<div>' '/<td class="risk-3">/{gsub(/<\/div>/, "", $2); print $2}' $ZAP_REPORT_FILENAME)
+    HIGH_RISK_COUNT=$(awk -F '</div>' '/<td class="risk-3">/{gsub(/<\/?[^>]+(>|$)/, "", $2); print $2}' $ZAP_REPORT_FILENAME)
 
     echo "High Risk Alerts Count: $HIGH_RISK_COUNT"
 
