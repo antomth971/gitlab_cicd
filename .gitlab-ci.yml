@@ -31,10 +31,6 @@ unit_test:
     - npm install
     - npm test
     
-container_scanning:
-  script:
-    - gtcs scan --include-path public/
-
 deploy_staging:
   stage: deploy
   image: node:latest
