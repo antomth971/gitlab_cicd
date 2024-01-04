@@ -1,13 +1,13 @@
 cat $ZAP_REPORT_FILENAME
 
 if [ -e $ZAP_REPORT_FILENAME ]; then
-    HIGH_RISK_COUNT=$(awk -F '</div>' '/<td class="risk-3">/{gsub(/<\/?[^>]+(>|$)/, "", $2); print $2}' $ZAP_REPORT_FILENAME)
+    awk -F '</div>' '/<td class="risk-3">/{gsub(/<\/?[^>]+(>|$)/, "", $2); print $2}' $ZAP_REPORT_FILENAME > /tmp/high_risk_count
 
-    echo "High Risk Alerts Count: $HIGH_RISK_COUNT"
+    echo "High Risk Alerts Count: $(cat /tmp/high_risk_count)"
 
-    awk -F '<div>' '/<td class="risk-3">/{gsub(/<\/div>/, "", $2); print $2}' $ZAP_REPORT_FILENAME
+    cat /tmp/high_risk_count
 
-    if [ -n "$HIGH_RISK_COUNT" ] && [ $HIGH_RISK_COUNT -gt 0 ]; then
+    if [ -s /tmp/high_risk_count ] && [ "$(cat /tmp/high_risk_count)" -gt 0 ]; then
         echo "High risk vulnerabilities found."
         exit 1
     else
