@@ -62,6 +62,7 @@ pages:
     - main
 
 scan_vulnerabilities:
+  stage: test
   image: docker:latest
   services:
     - docker:dind
@@ -70,8 +71,8 @@ scan_vulnerabilities:
     - docker pull $ZAP_DOCKER_IMAGE
     - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'https://sprightly-duckanoo-82ac9e.netlify.app' -g gen.conf -r $ZAP_REPORT_FILENAME || true
 
-    - FAIL_COUNT=$(grep -c 'FAIL' $ZAP_REPORT_FILENAME)
     - cat $ZAP_REPORT_FILENAME
+    - FAIL_COUNT=$(grep -c 'FAIL' $ZAP_REPORT_FILENAME)
     - if [ $FAIL_COUNT -gt 0 ]; then
         echo "Vulnerability scan failed due to errors.";
         exit 1;
@@ -84,6 +85,7 @@ scan_vulnerabilities:
       - $ZAP_REPORT_FILENAME
 
 check_vulnerabilities:
+  stage: review
   script:
     - if [ -e $ZAP_REPORT_FILENAME ]; then
         cat $ZAP_REPORT_FILENAME | grep -q '0 alerts' || exit 1;
@@ -91,8 +93,6 @@ check_vulnerabilities:
         echo "ZAP report not found";
         exit 1;
       fi
-  dependencies:
-    - scan_vulnerabilities
   artifacts:
     paths:
       - $ZAP_REPORT_FILENAME
