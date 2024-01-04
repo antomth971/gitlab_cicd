@@ -69,6 +69,10 @@ scan_vulnerabilities:
     - echo "ZAP Docker Image:" $ZAP_DOCKER_IMAGE
     - docker pull $ZAP_DOCKER_IMAGE
     - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'https://sprightly-duckanoo-82ac9e.netlify.app' -g gen.conf -r $ZAP_REPORT_FILENAME
+
+    - FAIL_COUNT=$(grep -c 'FAIL' $ZAP_REPORT_FILENAME)
+    - cat $ZAP_REPORT_FILENAME
+    - if [ $FAIL_COUNT -gt 0 ]; then exit 1; fi
   artifacts:
     paths:
       - $ZAP_REPORT_FILENAME
