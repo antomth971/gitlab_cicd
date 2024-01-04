@@ -61,6 +61,7 @@ pages:
 
 scan_vulnerabilities:
   stage: test
+  image: docker:latest
   script:
     - docker pull $ZAP_DOCKER_IMAGE
     - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'https://sprightly-duckanoo-82ac9e.netlify.app' -g gen.conf -r $ZAP_REPORT_FILENAME
