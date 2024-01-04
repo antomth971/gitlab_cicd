@@ -78,6 +78,7 @@ scan_vulnerabilities:
 check_vulnerabilities:
   stage: review
   script:
+    - cat $ZAP_REPORT_FILENAME
     - if [ -e $ZAP_REPORT_FILENAME ]; then
         cat $ZAP_REPORT_FILENAME | grep -q '0 alerts' || exit 1;
       else
