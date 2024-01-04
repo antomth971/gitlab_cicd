@@ -81,6 +81,8 @@ check_vulnerabilities:
         echo "ZAP report not found";
         exit 1;
       fi
+  dependencies:
+    - scan_vulnerabilities
   artifacts:
     paths:
       - $ZAP_REPORT_FILENAME
