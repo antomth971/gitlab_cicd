@@ -1,9 +1,18 @@
 include:
   - template: Auto-DevOps.gitlab-ci.yml
 
+stages:
+  - build
+  - test
+  - deploy
+  - scan
+  - check_vulnerabilities
+
 variables:
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
   DAST_DISABLED: "true"
+  ZAP_DOCKER_IMAGE: "owasp/zap2docker-stable"
+  ZAP_REPORT_FILENAME: "zap_report.html"
 
 build:
   stage: build
@@ -27,7 +36,7 @@ container_scanning:
     - gtcs scan --include-path public/
 
 deploy_staging:
-  stage: staging
+  stage: deploy
   image: node:latest
   script:
     - echo "Deploying to staging..."
@@ -44,7 +53,7 @@ deploy_staging:
     - staging
 
 pages:
-  stage: production
+  stage: deploy
   image: node:latest
   script:
     - echo "Deploying to production..."
@@ -58,3 +67,24 @@ pages:
     name: production
   only:
     - main
+
+scan_vulnerabilities:
+  stage: scan
+  script:
+    - docker pull $ZAP_DOCKER_IMAGE
+    - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'http://your-website-url' -g gen.conf -r $ZAP_REPORT_FILENAME
+  artifacts:
+    paths:
+      - $ZAP_REPORT_FILENAME
+
+check_vulnerabilities:
+  stage: check_vulnerabilities
+  script:
+    - if [ -e $ZAP_REPORT_FILENAME ]; then
+        cat $ZAP_REPORT_FILENAME | grep -q '0 alerts' || exit 1;
+      else
+        echo "ZAP report not found";
+        exit 1;
+      fi
+  dependencies:
+    - scan_vulnerabilities
