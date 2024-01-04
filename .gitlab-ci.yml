@@ -81,7 +81,7 @@ check_vulnerabilities:
   script:
     - cat $ZAP_REPORT_FILENAME
 
-    - if [ -e $ZAP_REPORT_FILENAME ]; then HIGH_RISK_COUNT=$(grep -oP '<td class="risk-3">.*?<div>\K[0-9]+' $ZAP_REPORT_FILENAME)
+    - if [ -e $ZAP_REPORT_FILENAME ]; then HIGH_RISK_COUNT=$(awk -F '</div>' '/<td class="risk-3">/{print $NF}' $ZAP_REPORT_FILENAME)
 
     - echo "High Risk Alerts Count:" $HIGH_RISK_COUNT
 
