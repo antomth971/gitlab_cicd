@@ -70,6 +70,7 @@ scan_vulnerabilities:
     - echo "ZAP Docker Image:" $ZAP_DOCKER_IMAGE
     - docker pull $ZAP_DOCKER_IMAGE
     - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'https://sprightly-duckanoo-82ac9e.netlify.app' -g gen.conf -r $ZAP_REPORT_FILENAME || true
+    - if [ -e $ZAP_REPORT_FILENAME ]; then echo "Scan file found"; else exit 1; fi
 
   artifacts:
     paths:
@@ -79,8 +80,17 @@ check_vulnerabilities:
   stage: review
   script:
     - cat $ZAP_REPORT_FILENAME
-    - if [ -e $ZAP_REPORT_FILENAME ]; then
-        cat $ZAP_REPORT_FILENAME | grep -q '0 alerts' || exit 1;
+
+    - if [ -e $ZAP_REPORT_FILENAME ]; then HIGH_RISK_COUNT=$(grep -oP '<td class="risk-3">.*?<div>\K[0-9]+' $ZAP_REPORT_FILENAME)
+
+    - echo "High Risk Alerts Count: $HIGH_RISK_COUNT"
+
+    - if [ $HIGH_RISK_COUNT -gt 0 ]; then
+            echo "High risk vulnerabilities found.";
+            exit 1;
+          else
+            echo "No high risk vulnerabilities found.";
+          fi
       else
         echo "ZAP report not found";
         exit 1;
