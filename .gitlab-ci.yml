@@ -62,7 +62,6 @@ pages:
     - main
 
 scan_vulnerabilities:
-  stage: test
   image: docker:latest
   services:
     - docker:dind
