@@ -64,6 +64,8 @@ pages:
 scan_vulnerabilities:
   stage: test
   image: docker:latest
+  services:
+    - docker:dind
   script:
     - echo "ZAP Docker Image:" $ZAP_DOCKER_IMAGE
     - docker pull $ZAP_DOCKER_IMAGE
