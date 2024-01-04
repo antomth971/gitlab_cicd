@@ -1,5 +1,3 @@
-cat $ZAP_REPORT_FILENAME
-
 if [ -e $ZAP_REPORT_FILENAME ]; then
     awk -F '</div>' '/<td class="risk-3">/{gsub(/<\/?[^>]+(>|$)/, "", $2); print $2}' $ZAP_REPORT_FILENAME > /tmp/high_risk_count
 
