@@ -1,17 +1,11 @@
 echo "Checking for vulnerabilities"
 
-if [ -e $ZAP_REPORT_FILENAME ]; 
-then
+if [ -e $ZAP_REPORT_FILENAME ]; then
     echo "ZAP report found"
-
     awk -F '</div>' '/<td class="risk-3">/{gsub(/<\/div>/, "", $2); gsub(/[^0-9]/, "", $2); print $2}' $ZAP_REPORT_FILENAME > /tmp/high_risk_count
-
     cat /tmp/high_risk_count
-
     echo "High Risk Alerts Count: $(cat /tmp/high_risk_count)"
-
     cat /tmp/high_risk_count
-
     if [ -s /tmp/high_risk_count ]; 
     then
         HIGH_RISK_COUNT=$(cat /tmp/high_risk_count)
