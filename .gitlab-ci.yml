@@ -72,7 +72,13 @@ scan_vulnerabilities:
 
     - FAIL_COUNT=$(grep -c 'FAIL' $ZAP_REPORT_FILENAME)
     - cat $ZAP_REPORT_FILENAME
-    - if [ $FAIL_COUNT -gt 0 ]; then exit 1; fi
+    - if [ $FAIL_COUNT -gt 0 ]; then
+        echo "Vulnerability scan failed due to errors.";
+        exit 1;
+      else
+        echo "Vulnerability scan passed with warnings.";
+        exit 0;
+      fi
   artifacts:
     paths:
       - $ZAP_REPORT_FILENAME
