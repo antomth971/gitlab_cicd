@@ -1,18 +1,9 @@
 include:
   - template: Auto-DevOps.gitlab-ci.yml
 
-stages:
-  - build
-  - test
-  - deploy
-  - scan
-  - check_vulnerabilities
-
 variables:
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
   DAST_DISABLED: "true"
-  ZAP_DOCKER_IMAGE: "owasp/zap2docker-stable"
-  ZAP_REPORT_FILENAME: "zap_report.html"
 
 build:
   stage: build
@@ -31,8 +22,12 @@ unit_test:
     - npm install
     - npm test
     
+container_scanning:
+  script:
+    - gtcs scan --include-path public/
+
 deploy_staging:
-  stage: deploy
+  stage: staging
   image: node:latest
   script:
     - echo "Deploying to staging..."
@@ -49,7 +44,7 @@ deploy_staging:
     - staging
 
 pages:
-  stage: deploy
+  stage: production
   image: node:latest
   script:
     - echo "Deploying to production..."
@@ -65,16 +60,16 @@ pages:
     - main
 
 scan_vulnerabilities:
-  stage: scan
+  stage: test
   script:
     - docker pull $ZAP_DOCKER_IMAGE
-    - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'http://your-website-url' -g gen.conf -r $ZAP_REPORT_FILENAME
+    - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'https://sprightly-duckanoo-82ac9e.netlify.app' -g gen.conf -r $ZAP_REPORT_FILENAME
   artifacts:
     paths:
       - $ZAP_REPORT_FILENAME
 
 check_vulnerabilities:
-  stage: check_vulnerabilities
+  stage: dast
   script:
     - if [ -e $ZAP_REPORT_FILENAME ]; then
         cat $ZAP_REPORT_FILENAME | grep -q '0 alerts' || exit 1;
