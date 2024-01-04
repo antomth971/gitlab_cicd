@@ -69,7 +69,6 @@ scan_vulnerabilities:
       - $ZAP_REPORT_FILENAME
 
 check_vulnerabilities:
-  stage: dast
   script:
     - if [ -e $ZAP_REPORT_FILENAME ]; then
         cat $ZAP_REPORT_FILENAME | grep -q '0 alerts' || exit 1;
