@@ -7,11 +7,16 @@ if [ -e $ZAP_REPORT_FILENAME ]; then
 
     cat /tmp/high_risk_count
 
-    if [ -s /tmp/high_risk_count ] && [ "$(cat /tmp/high_risk_count)" -gt 0 ]; then
-        echo "High risk vulnerabilities found."
-        exit 1
+    if [ -s /tmp/high_risk_count ]; then
+        HIGH_RISK_COUNT=$(cat /tmp/high_risk_count)
+        if [ "$HIGH_RISK_COUNT" -gt 0 ]; then
+            echo "High risk vulnerabilities found."
+            exit 1
+        else
+            echo "No high risk vulnerabilities found."
+        fi
     else
-        echo "No high risk vulnerabilities found."
+        echo "High risk count file is empty."
     fi
 else
     echo "ZAP report not found"
