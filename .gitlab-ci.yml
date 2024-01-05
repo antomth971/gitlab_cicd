@@ -4,6 +4,8 @@ include:
 variables:
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
   DAST_DISABLED: "true"
+  ZAP_DOCKER_IMAGE: "owasp/zap2docker-stable"
+  ZAP_REPORT_FILENAME: "zap_report.json"
 
 build:
   stage: build
@@ -58,3 +60,30 @@ pages:
     name: production
   only:
     - main
+
+scan_vulnerabilities:
+  stage: test
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - echo "ZAP Docker Image:" $ZAP_DOCKER_IMAGE
+    - docker pull $ZAP_DOCKER_IMAGE
+    - docker run -v $(pwd):/zap/wrk/:rw -t $ZAP_DOCKER_IMAGE zap-baseline.py -t 'https://sprightly-duckanoo-82ac9e.netlify.app' -g gen.conf -r $ZAP_REPORT_FILENAME || true
+    - if [ -e $ZAP_REPORT_FILENAME ]; then echo "Scan file found"; else exit 1; fi
+  artifacts:
+    paths:
+      - $ZAP_REPORT_FILENAME
+  only:
+    - staging
+
+check_vulnerabilities:
+  stage: review
+  script:
+    - chmod +x check_vulnerabilities.sh
+    - ./check_vulnerabilities.sh
+  artifacts:
+    paths:
+      - $ZAP_REPORT_FILENAME
+  only:
+    - staging
