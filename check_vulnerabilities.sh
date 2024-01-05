@@ -8,6 +8,7 @@ if [ -e $ZAP_REPORT_FILENAME ]; then
     ls -R
     cat /tmp/high_risk_count
     echo "High Risk Alerts Count: $(cat /tmp/high_risk_count)"
+    echo "c'est passe"
     cat /tmp/high_risk_count
     if [ -s /tmp/high_risk_count ]; then
         HIGH_RISK_COUNT=$(cat /tmp/high_risk_count)
