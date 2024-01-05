@@ -1,17 +1,13 @@
 echo "Checking for vulnerabilities"
-cat $ZAP_REPORT_FILENAME
-
 if [ -e $ZAP_REPORT_FILENAME ]; then
     echo "ZAP report found"
-    awk -F '</div>' '/<td class="risk-3">/{gsub(/<\/div>/, "", $2); gsub(/[^0-9]/, "", $2); print $2}' $ZAP_REPORT_FILENAME > /tmp/high_risk_count
+    touch high_risk_count
+    awk -F '</div>' '/<td class="risk-3">/{gsub(/<\/div>/, "", $2); gsub(/[^0-9]/, "", $2); print $2}' $ZAP_REPORT_FILENAME > high_risk_count
     echo "Raw Content:"
-    ls -R
-    cat /tmp/high_risk_count
-    echo "High Risk Alerts Count: $(cat /tmp/high_risk_count)"
-    cat /tmp/high_risk_count
-    echo "ouioui"
-    if [ -s /tmp/high_risk_count ]; then
-        HIGH_RISK_COUNT=$(cat /tmp/high_risk_count)
+    cat high_risk_count
+    echo "High Risk Alerts Count: $(cat high_risk_count)"
+    if [ -s high_risk_count ]; then
+        HIGH_RISK_COUNT=$(cat high_risk_count)
         echo "Debug: Extracted High Risk Count: $HIGH_RISK_COUNT"
         if [ "$HIGH_RISK_COUNT" -gt 0 ]; then
             echo "High risk vulnerabilities found."
