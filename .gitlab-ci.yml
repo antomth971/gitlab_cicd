@@ -5,7 +5,7 @@ variables:
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
   DAST_DISABLED: "true"
   ZAP_DOCKER_IMAGE: "owasp/zap2docker-stable"
-  ZAP_REPORT_FILENAME: "zap_report.html"
+  ZAP_REPORT_FILENAME: "zap_report.json"
 
 build:
   stage: build
