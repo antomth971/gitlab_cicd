@@ -268,10 +268,51 @@ scan_vulnerabilities:
 ```yaml
 check_vulnerabilities:
   stage: review
+  image: python:latest
   script:
-    - chmod +x check_vulnerabilities.sh
-    - ./check_vulnerabilities.sh
+    - chmod +x check_vulnerabilities.py
+    - python check_vulnerabilities.py
   artifacts:
     paths:
       - $ZAP_REPORT_FILENAME
+```
+
+1. **`check_vulnerabilities:`** : Définit le nom du travail, dans ce cas, "check_vulnerabilities".
+2. **`stage: review`** : Spécifie la phase du pipeline à laquelle ce travail appartient. Dans ce cas, il s'agit de la phase "review", indiquant que ce travail est destiné à être exécuté dans l'environnement de review, avant celui de déploiement sur l'environnement.
+3. **`image: python:latest`** : Utilise l'image Docker de la dernière version de Python comme base pour exécuter les commandes suivantes.
+4. **`script:`** : La section où les commandes à exécuter pendant ce travail sont définies. Dans cet exemple :
+   - `chmod +x check_vulnerabilities.py` : Rend le script "check_vulnerabilities.py" exécutable.
+   - `python check_vulnerabilities.py` : Exécute le script "check_vulnerabilities.py".
+
+<p>Ici, on remarque l'utilisation d'un script python. Ce script lit le fichier de report des vulnérabilutés et va regarder le nombre de vulnérabilté grave.</p>
+
+```python
+import sys
+import re
+
+ZAP_REPORT_FILENAME = "zap_report.html"
+
+def check_vulnerabilities():
+    print("Checking for vulnerabilities")
+    try:
+        with open(ZAP_REPORT_FILENAME, "r") as report_file:
+            report_content = report_file.read()
+            high_risk_count = extract_high_risk_count(report_content)
+            print(f"High Risk Alerts Count: {high_risk_count}")
+
+            if high_risk_count > 0:
+                print("High risk vulnerabilities found.")
+                sys.exit(1)
+            else:
+                print("No high risk vulnerabilities found.")
+    except FileNotFoundError:
+        print("ZAP report not found")
+        sys.exit(1)
+
+def extract_high_risk_count(report_content):
+    match = re.search(r'<td class="risk-3">.*?<div>\s*(\d+)\s*</div>', report_content, re.DOTALL)
+    if match:
+        return int(match.group(1))
+    else:
+        return 0
 ```
