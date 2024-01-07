@@ -5,7 +5,7 @@ variables:
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
   DAST_DISABLED: "true"
   ZAP_DOCKER_IMAGE: "owasp/zap2docker-stable"
-  ZAP_REPORT_FILENAME: "zap_report.json"
+  ZAP_REPORT_FILENAME: "zap_report.html"
 
 build:
   stage: build
@@ -79,9 +79,10 @@ scan_vulnerabilities:
 
 check_vulnerabilities:
   stage: review
+  image: python:latest
   script:
-    - chmod +x check_vulnerabilities.sh
-    - ./check_vulnerabilities.sh
+    - chmod +x check_vulnerabilities.py
+    - python check_vulnerabilities.py
   artifacts:
     paths:
       - $ZAP_REPORT_FILENAME
